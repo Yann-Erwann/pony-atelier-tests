@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#251a58">
+<meta name="description" content="Atelier PONY. Exécuter six scripts Python, examiner les résultats et comparer les campagnes sur un modèle de mobilité partagée.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src data:; img-src 'self' data: blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>PONY · Atelier de tests</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%235b40d3'/%3E%3Cpath fill='%23fff' d='M10 32V9h12a8 8 0 1 1 0 16h-5v7Z'/%3E%3Ccircle cx='22' cy='17' r='4' fill='%230ac5ab'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="atelier.css">
+</head>
+<body>
+<a href="#principal" class="skip">Accéder au contenu</a>
+<header><div class="wrap top">
+<a class="logo" href="#scripts" aria-label="PONY, accueil">
+<svg width="37" height="37" viewBox="0 0 42 42" aria-hidden="true" fill="none">
+<path d="M4 35 12 6h16c8.5 0 13 6 10 14-1.6 4.7-6.2 8-12.5 8H20l2.2-8h4.5a3.3 3.3 0 0 0 .4-6h-8.3l-6 21Z" fill="#6044DB"/>
+<circle cx="21.5" cy="33" r="4.3" fill="#02B8A0"/></svg><strong>PONY</strong></a>
+<nav aria-label="Navigation principale">
+<a href="#scripts" id="nav-scripts"><i data-i="LayoutGrid"></i>Scripts</a>
+<a href="#comparer" id="nav-comparer"><i data-i="Columns2"></i>Comparer</a>
+<a href="#guide" id="nav-guide"><i data-i="BookOpen"></i>Guide</a>
+</nav>
+<button type="button" class="btn kit" data-act="kit"><i data-i="Download"></i>Télécharger le kit</button></div></header>
+<main id="principal" tabindex="-1" class="wrap">
+<section class="hero" aria-labelledby="titre"><img class="scene" src="mobilite.svg" alt="" width="640" height="235"><div class="heroCopy">
+<h1 id="titre">Atelier de tests</h1>
+<p id="lead">Exécutez les scripts Python et explorez les résultats.</p>
+<div class="heroMeta"><span><i data-i="CalendarDays"></i>16 déc. 2026</span><span><i data-i="Layers"></i>2 campagnes</span><span><i data-i="Database"></i>Données fictives</span></div></div></section>
+<div id="work"><p id="fallback">Chargement de l’atelier… En cas de problème, <a class="nextLink" href="pony.zip" download>téléchargez les scripts</a>.</p><noscript>Activez JavaScript pour consulter les six scripts et leurs résultats.</noscript></div>
+<footer><span><i data-i="Info"></i>Les essais utilisent un modèle simplifié, sans accès à la plateforme PONY.</span><button type="button" class="textBtn" data-act="method">Méthode et limites</button></footer>
+</main>
+<dialog id="modal" aria-labelledby="mtitle"><div class="modalTop"><h2 id="mtitle"></h2><button class="icoBtn" aria-label="Fermer" data-act="close"><i data-i="X"></i></button></div><div class="modalBody" id="mbody"></div></dialog>
+<div id="toast" role="status" aria-live="polite"></div><div class="visually" id="status" aria-live="polite"></div>
+<script src="donnees.js"></script>
+<script src="icones.js"></script>
+<script src="etat.js"></script>
+<script src="vues.js"></script>
+<script src="details.js"></script>
+<script src="actions.js"></script>
+</body></html>

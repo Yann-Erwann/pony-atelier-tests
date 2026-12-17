@@ -1,0 +1,10 @@
+tests/
+__pycache__/
+api/__pycache__/
+*.pyc
+servir.py
+generer.py
+README.md
+.env*
+.DS_Store
+.github/
