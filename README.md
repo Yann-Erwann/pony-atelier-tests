@@ -1,6 +1,6 @@
 # PONY · Atelier de tests
 
-Interface en français pour examiner deux campagnes de référence et relancer six scripts Python sur un modèle de mobilité partagée. Les données sont fictives. L’application ne se connecte à aucun service de PONY.
+Interface en français pour examiner deux campagnes de référence, relancer six scripts Python et ajuster une prévision sur 18 mois. Les tests utilisent des données fictives. Le simulateur financier distingue les repères de l’énoncé, les tarifs publics et les hypothèses du projet. L’application ne se connecte à aucun service de PONY.
 
 ## Essayer sur un ordinateur
 
@@ -18,6 +18,17 @@ Sous Windows, remplacer la dernière commande par `py -3.12 -B servir.py`. Le se
 2. Sous **Mon essai**, examiner les mesures, le journal et le détail des contrôles. Le filtre `TEST-DEP-01` isole les 100 paires concurrentes.
 3. Dans **Comparer**, choisir **Mes essais** pour confronter les mesures au lot de référence. Une mesure absente est signalée. Le tableau est exportable en CSV.
 4. Télécharger le rapport ZIP avant de recharger la page ou de relancer le même script. Seul le dernier essai réussi de chaque script est conservé dans la mémoire de l’onglet. Les exports JSON des archives restent distincts des nouvelles exécutions.
+
+## Vérifier la faisabilité financière
+
+L’onglet [Budget](http://127.0.0.1:8765/#budget) fonctionne aussi sans exécution Python. Les modifications restent dans la mémoire de l’onglet. Changer de scénario recharge ses paramètres. **Exporter en CSV** conserve les hypothèses, les 18 mois, les postes non couverts et les liens vers les sources. Aucune saisie financière ne part vers le serveur.
+
+1. Partir de **Renforcé et carte à 0,30**. Le modèle applique le [barème Stripe pour cartes standard de l’EEE](https://stripe.com/fr/payments/pricing) à un paiement simulé de 3,24 € TTC par trajet. Le [crédit PONY](https://pony.crisp.help/fr/article/pourquoi-dois-je-payer-avant-mon-trajet-fgovse/) peut éviter le prélèvement. Le contrat et le volume de paiements effectifs restent inconnus.
+2. Passer les frais à **0,12 €** pour isoler leur effet. À 143 160 trajets, le solde partiel HT augmente de 25 768,80 €. Le solde HT et le besoin maximal de trésorerie sont deux indicateurs distincts. La capacité maximale conserve les dates d’ouverture et la montée en charge.
+3. Ouvrir **Tarifs et moyens techniques** puis **Ajouter les coûts non couverts**. Ne compter que les surcoûts au-delà du périmètre déjà chiffré. La permanence applicative, les licences supplémentaires et le secours à pleine capacité restent hors total en l’absence de montant. Une saisie produit une simulation et ne valide aucune dépense.
+4. Consulter **Sources** avant toute décision. Les prix de l’offre d’Angers d’avril 2024 viennent de l’énoncé, annexe 1 p. 11. Les tarifs et publications territoriales, consultés le 17 décembre 2026, sont des points de comparaison. L’outil ne dispose ni des comptes ni des contrats des trois villes.
+
+Le calcul de [modele-budget.js](public/modele-budget.js) manipule des centimes. Les [tests de rapprochement](tests/budget.test.cjs) vérifient les huit synthèses et les 144 lignes mensuelles de chaque campagne Python. L’interface et le registre des sources sont dans [budget.js](public/budget.js). Avant d’actualiser un tarif, vérifier sa date, son unité et son périmètre. Conserver les références historiques du kit.
 
 ## Périmètre des scripts
 
@@ -53,11 +64,12 @@ La fonction est configurée pour 300 secondes. Le sous-processus de charge est l
 
 ```sh
 python3 -B generer.py --verifier
+node --test tests/budget.test.cjs
 python3 -B -m unittest discover -s tests -v
 PONY_TEST_LONG=1 python3 -B -m unittest discover -s tests -v
 ```
 
-La commande intermédiaire exclut la charge de trois minutes. La dernière lance les douze tests sur macOS ou Linux. Sous PowerShell, définir `$env:PONY_TEST_LONG = '1'` avant la commande de tests. Dans **GitHub Actions**, le workflow **Vérification de l’atelier** lance les contrôles courts sur les propositions de modification et les envois vers `main`. Pour la suite complète, sélectionner **Run workflow** et cocher l’option de charge.
+La commande Node.js teste le budget sans paquet tiers. L’avant-dernière commande exclut la charge de trois minutes. La dernière lance les douze tests Python sur macOS ou Linux. Sous PowerShell, définir `$env:PONY_TEST_LONG = '1'` avant la commande de tests. Dans **GitHub Actions**, le workflow **Vérification de l’atelier** lance les contrôles courts sur les propositions de modification et les envois vers `main`. Pour la suite complète, sélectionner **Run workflow** et cocher l’option de charge.
 
 - [public/pony.zip](public/pony.zip) est le lot du 16 décembre 2026. Son SHA-256 est `7f8109372447a6d38e232943e53124cb1078941d0595fa0ca83757c48aa0dad8`. Pour utiliser le kit seul, le décompresser, puis lancer `python3 -B rapprocher.py` dans le dossier décompressé. Refaire une campagne dans une seconde copie.
 - [generer.py](generer.py) valide les empreintes des fichiers du kit et produit [public/donnees.js](public/donnees.js). La vue est versionnée pour permettre la lecture des archives sans appel de calcul. Après une évolution volontaire et vérifiée du kit, synchroniser son empreinte dans [api/atelier.py](api/atelier.py) et dans cette documentation, régénérer la vue et rejouer les contrôles.

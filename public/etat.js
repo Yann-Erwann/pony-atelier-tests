@@ -29,7 +29,7 @@ function tabs(options,current,action,label){
 }
 function tell(msg){clearTimeout(noticeTime);$('#toast').textContent=msg;noticeTime=setTimeout(()=>$('#toast').textContent='',3500)}
 function choiceName(){return selected==='rapprocher'?'Les deux campagnes':names[group]}
-function page(){return ['comparer','guide'].includes(location.hash.slice(1))?location.hash.slice(1):'scripts'}
+function page(){return ['budget','comparer','guide'].includes(location.hash.slice(1))?location.hash.slice(1):'scripts'}
 function rawData(){
  const r=recent[selected]
  if(source==='live'&&r)return {...D.arch[r.campaign],...r.data}

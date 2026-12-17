@@ -52,7 +52,8 @@ class Atelier(unittest.TestCase):
         self.assertFalse(request(hosted=True)[1]['longRun'])
         self.assertEqual(request(method='DELETE')[0], 405)
         for file in ('/', '/donnees.js', '/mobilite.svg', '/pony.zip', '/atelier.css',
-                     '/vues.js', '/etat.js', '/details.js', '/actions.js', '/icones.js'):
+                     '/vues.js', '/etat.js', '/details.js', '/actions.js', '/icones.js',
+                     '/modele-budget.js', '/budget.js', '/budget.css'):
             self.assertEqual(request(path=file)[0], 200, file)
         for path in ('/../servir.py', '/api/atelier.py', '/.env', '/inconnu'):
             self.assertEqual(request(path=path)[0], 404)

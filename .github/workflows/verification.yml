@@ -33,5 +33,7 @@ jobs:
           for file in public/*.js; do
             node --check "$file"
           done
+      - name: Rapprocher les simulations avec les deux campagnes Python
+        run: node --test tests/budget.test.cjs
       - name: Tester l’API et les six scripts selon le profil choisi
         run: python -B -m unittest discover -s tests -v

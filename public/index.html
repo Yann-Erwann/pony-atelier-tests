@@ -4,11 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#251a58">
-<meta name="description" content="Atelier PONY. Exécuter six scripts Python, examiner les résultats et comparer les campagnes sur un modèle de mobilité partagée.">
+<meta name="description" content="Atelier PONY. Simuler un budget de mobilité sur 18 mois à partir de tarifs publics, exécuter six scripts Python et comparer les campagnes de tests.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src data:; img-src 'self' data: blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>PONY · Atelier de tests</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%235b40d3'/%3E%3Cpath fill='%23fff' d='M10 32V9h12a8 8 0 1 1 0 16h-5v7Z'/%3E%3Ccircle cx='22' cy='17' r='4' fill='%230ac5ab'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="atelier.css">
+<link rel="stylesheet" href="budget.css">
 </head>
 <body>
 <a href="#principal" class="skip">Accéder au contenu</a>
@@ -19,6 +20,7 @@
 <circle cx="21.5" cy="33" r="4.3" fill="#02B8A0"/></svg><strong>PONY</strong></a>
 <nav aria-label="Navigation principale">
 <a href="#scripts" id="nav-scripts"><i data-i="LayoutGrid"></i>Scripts</a>
+<a href="#budget" id="nav-budget"><i data-i="Wallet"></i>Budget</a>
 <a href="#comparer" id="nav-comparer"><i data-i="Columns2"></i>Comparer</a>
 <a href="#guide" id="nav-guide"><i data-i="BookOpen"></i>Guide</a>
 </nav>
@@ -29,6 +31,7 @@
 <p id="lead">Exécutez les scripts Python et explorez les résultats.</p>
 <div class="heroMeta"><span><i data-i="CalendarDays"></i>16 déc. 2026</span><span><i data-i="Layers"></i>2 campagnes</span><span><i data-i="Database"></i>Données fictives</span></div></div></section>
 <div id="work"><p id="fallback">Chargement de l’atelier… En cas de problème, <a class="nextLink" href="pony.zip" download>téléchargez les scripts</a>.</p><noscript>Activez JavaScript pour consulter les six scripts et leurs résultats.</noscript></div>
+<section id="finance" hidden aria-labelledby="titre-budget"></section>
 <footer><span><i data-i="Info"></i>Les essais utilisent un modèle simplifié, sans accès à la plateforme PONY.</span><button type="button" class="textBtn" data-act="method">Méthode et limites</button></footer>
 </main>
 <dialog id="modal" aria-labelledby="mtitle"><div class="modalTop"><h2 id="mtitle"></h2><button class="icoBtn" aria-label="Fermer" data-act="close"><i data-i="X"></i></button></div><div class="modalBody" id="mbody"></div></dialog>
@@ -36,6 +39,8 @@
 <script src="donnees.js"></script>
 <script src="icones.js"></script>
 <script src="etat.js"></script>
+<script src="modele-budget.js"></script>
+<script src="budget.js"></script>
 <script src="vues.js"></script>
 <script src="details.js"></script>
 <script src="actions.js"></script>

@@ -42,6 +42,7 @@ function draw(){
  $('#work').innerHTML=`<div class="layout">${sidePanel()}<article class="card detail" aria-labelledby="scriptTitle">
  <div class="row"><h2 id="scriptTitle">${s.title}</h2>${labelButton('code',`Code<span class="codeLong"> source</span>`,'CodeXml','btn small source')}</div>
  <p class="intro">${s.desc}</p>
+ ${selected==='budget'?'<a class="nextLink adjust" href="#budget">Ajuster le budget et consulter les sources →</a>':''}
  <div class="controls">
  ${labelButton(localOnly?'local':'run',button,waiting?'RefreshCcw':localOnly?'Laptop':'Play','btn primary',busy||checking?'disabled':'')}
  ${runtime()}</div>${runNotice()}
@@ -110,6 +111,7 @@ function guide(){
  <article>${ico('integrite')}<h3>2. Exécuter</h3><p>Choisissez « Exécuter le script ». Si un code est demandé, utilisez celui de l’organisateur. Vous pouvez aussi travailler sur votre ordinateur.</p>${labelButton('local','Exécuter en local','Laptop','btn small')}</article>
  <article>${ico('rapprocher')}<h3>3. Lire et conserver</h3><p>Ouvrez « Mon essai », lisez le journal et téléchargez le rapport avant de quitter la page ou de relancer le même script.</p><a class="btn small" href="#comparer">${I('Columns2')}Comparer les résultats</a></article>
  </div>
+ <p>Pour simuler le coût des paiements et de l’exploitation, ouvrez le <a class="nextLink" href="#budget">budget sur 18 mois</a>. Les ajustements restent indépendants des tests Python.</p>
  <h3>Quel script choisir ?</h3>
  ${keys.map(k=>`<details><summary>${scripts[k].title}</summary><p>${scripts[k].desc} ${scripts[k].scope}</p>${labelButton('openScript',`Ouvrir ${k}.py`,'ChevronRight','textBtn',`data-key="${k}"`)}</details>`).join('')}
  ${block('Chaque exécution travaille sur une copie neuve. Les contrôles d’intégrité et de rapprochement examinent toujours le lot initial, même après un nouvel essai.')}
@@ -118,7 +120,12 @@ function guide(){
 function render(){
  for(const link of document.querySelectorAll('nav a'))link.removeAttribute('aria-current')
  $('#nav-'+page()).setAttribute('aria-current','page')
- if(page()==='comparer')compare()
+ const finance=page()==='budget'
+ for(const node of document.querySelectorAll('.hero,#work,main>footer'))node.hidden=finance
+ $('#finance').hidden=!finance
+ document.title=finance?'PONY · Budget sur 18 mois':'PONY · Atelier de tests'
+ if(finance)afficherBudget()
+ else if(page()==='comparer')compare()
  else if(page()==='guide')guide()
  else draw()
 }
