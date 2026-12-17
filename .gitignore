@@ -1,0 +1,20 @@
+# Développement local et secrets
+.env
+.env.*
+.venv/
+.vercel/
+__pycache__/
+*.py[cod]
+.DS_Store
+.vscode/
+.idea/
+node_modules/
+playwright-report/
+test-results/
+# Exports de l’atelier et documents privés
+*.docx
+*.pdf
+*.xlsx
+*.sqlite*
+*.zip
+!public/pony.zip
